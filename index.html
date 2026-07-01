@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Connect</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="authPage" class="auth-container">
+
+  <div class="auth-card">
+
+    <h1>CampusConnect</h1>
+    <p>Connect • Collaborate • Grow</p>
+
+    <div class="auth-tabs">
+      <button onclick="showLogin()" id="loginTab">Login</button>
+      <button onclick="showSignup()" id="signupTab">Sign Up</button>
+    </div>
+
+    <div id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email">
+      <div class="password-box">
+
+  <input
+    type="password"
+    id="loginPassword"
+    placeholder="Password"
+  >
+
+  <span
+    class="toggle-password"
+    onclick="togglePassword()"
+  >
+    👁
+  </span>
+
+</div>
+
+<div class="forgot-password">
+  <a href="#" onclick="forgotPassword()">
+    Forgot Password?
+  </a>
+</div>
+
+<button onclick="loginUser()" class="auth-btn">
+  Login
+</button>
+    </div>
+
+    <div id="signupForm" style="display:none;">
+      <input type="text" id="signupName" placeholder="Full Name">
+      <input type="email" id="signupEmail" placeholder="Email">
+      <input type="password" id="signupPassword" placeholder="Password">
+
+      <button onclick="signupUser()" class="auth-btn">
+        Create Account
+      </button>
+    </div>
+
+  </div>
+
+</div>
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a href="#home" class="brand">Campus<span>Connect</span></a>
+        <nav class="nav-links">
+          <a href="#home" data-nav="home">Home</a>
+          <a href="#clubs" data-nav="clubs">Clubs</a>
+          <a href="#events" data-nav="events">Events</a>
+          <a href="#skills" data-nav="skills">Skills</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#students" data-nav="students">Students</a>
+        </nav>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle visual theme">🌿</button>
+      </div>
+    </header>
+
+   <div id="mainSite" style="display:none;">
+   <main id="home">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Student platform • collaboration • growth</p>
+            <h1>Discover your campus community with clarity and purpose.</h1>
+            <p class="hero-copy">
+              Campus Connect brings clubs, events, skill sharing, and project collaboration into one calm, elegant student experience.
+            </p>
+            <div class="hero-actions">
+              <a href="#events" class="btn btn-primary">Explore Events</a>
+              <a href="#projects" class="btn btn-secondary">Find Partners</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <strong>500+</strong>
+                <span>active students</span>
+              </div>
+              <div class="stat-card">
+                <strong>25+</strong>
+                <span>clubs joined</span>
+              </div>
+              <div class="stat-card">
+                <strong>12</strong>
+                <span>events this month</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal">
+            <div class="hero-panel-card">
+              <p class="eyebrow">Student hub</p>
+              <h3>Build meaningful connections</h3>
+              <ul class="info-list">
+                <li>Join clubs that match your interests</li>
+                <li>Attend curated events with a campus focus</li>
+                <li>Grow through collaborative projects</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="clubs" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Student Clubs</h2>
+            <p>Explore communities that support your academic and personal growth.</p>
+          </div>
+          <div class="cards">
+            <article class="card reveal">
+              <div class="card-icon">💻</div>
+              <h3>Code Club</h3>
+              <p>Build technical confidence through structured projects, collaborative coding, and peer mentoring.</p>
+              <button class="btn btn-secondary" onclick="openClubJoinModal('Code Club','A welcoming community for students who enjoy coding and software building.',['Collaborative coding sessions','Hackathon preparation','Peer support'],['JavaScript','Problem solving'])">Join Club</button>
+            </article>
+            <article class="card reveal">
+              <div class="card-icon">🎨</div>
+              <h3>Design Lab</h3>
+              <p>Shape thoughtful digital experiences through visual design, research, and storytelling.</p>
+              <button class="btn btn-secondary" onclick="openClubJoinModal('Design Lab','A creative studio for students passionate about design systems and user experience.',['Design critique sessions','Research workshops','Portfolio feedback'],['UI/UX','Visual storytelling'])">Join Club</button>
+            </article>
+            <article class="card reveal">
+              <div class="card-icon">🚀</div>
+              <h3>Startup Circle</h3>
+              <p>Meet founders and innovators while developing ideas, pitch skills, and leadership confidence.</p>
+              <button class="btn btn-secondary" onclick="openClubJoinModal('Startup Circle','A dynamic network for entrepreneurial students exploring startups and venture thinking.',['Pitch practice','Founder networking','Innovation sprints'],['Leadership','Communication'])">Join Club</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="events" class="section alt-bg">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Upcoming Events</h2>
+            <p>Reserve your seat for hands-on learning opportunities and meaningful campus experiences.</p>
+          </div>
+          <div class="cards event-grid">
+            <article class="card event-card reveal">
+              <img src="img1.png" alt="Innovation Summit" />
+              <div class="card-body">
+                <div class="meta">Sep 18 • 6:00 PM</div>
+                <h3>Innovation Summit</h3>
+                <p>Meet mentors and discover fresh ideas from founders and product leaders.</p>
+                <button class="btn btn-primary" onclick="openRegistration('Innovation Summit')">Register</button>
+              </div>
+            </article>
+            <article class="card event-card reveal">
+              <img src="img2.png" alt="AI Bootcamp" />
+              <div class="card-body">
+                <div class="meta">Oct 02 • 4:00 PM</div>
+                <h3>AI Bootcamp</h3>
+                <p>Explore practical AI tools and bring your first project to life.</p>
+                <button class="btn btn-primary" onclick="openRegistration('AI Bootcamp')">Register</button>
+              </div>
+            </article>
+            <article class="card event-card reveal">
+              <img src="img1.png" alt="Campus Hack Night" />
+              <div class="card-body">
+                <div class="meta">Oct 14 • 8:00 PM</div>
+                <h3>Campus Hack Night</h3>
+                <p>Collaborate with peers on rapid prototypes and creative challenges.</p>
+                <button class="btn btn-primary" onclick="openRegistration('Campus Hack Night')">Register</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Skill Sharing Board</h2>
+            <p>Share your strengths and unlock collaborative opportunities across campus.</p>
+          </div>
+          <div class="skill-panel reveal">
+            <label for="skillSelect">Choose a skill</label>
+            <select id="skillSelect">
+              <option value="">Select a skill</option>
+              <option value="Python">Python</option>
+              <option value="Java">Java</option>
+              <option value="UI/UX">UI/UX</option>
+              <option value="Frontend">Frontend</option>
+              <option value="Data Science">Data Science</option>
+            </select>
+            <button class="btn btn-primary" onclick="recommendProject()">Recommend Projects</button>
+            <div id="recommendationResult" class="recommendation-box">Pick a skill to see five tailored project ideas.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section alt-bg">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Project Partner Finder</h2>
+            <p>Apply for projects that match your skills and connect with the right team.</p>
+          </div>
+          <div class="cards project-grid">
+            <article class="card reveal">
+              <div class="project-pill">AI • Product</div>
+              <h3>Campus Insight AI</h3>
+              <p>Build an AI assistant that improves student engagement and event planning.</p>
+              <div class="project-meta">
+                <span>Python</span>
+                <span>Data Science</span>
+              </div>
+              <button class="btn btn-primary" onclick="openProjectModal('Campus Insight AI','A thoughtful product challenge focused on strengthening student support and events.',['Python','Product thinking'], 'AI • Product')">Join Team</button>
+            </article>
+            <article class="card reveal">
+              <div class="project-pill">Backend • Systems</div>
+              <h3>Study Flow API</h3>
+              <p>Develop a smart study-management platform for campus life and planning.</p>
+              <div class="project-meta">
+                <span>Java</span>
+                <span>Spring</span>
+              </div>
+              <button class="btn btn-primary" onclick="openProjectModal('Study Flow API','A backend-first project for building efficient student workflows and digital planning tools.',['Java','API design'], 'Backend • Systems')">Join Team</button>
+            </article>
+            <article class="card reveal">
+              <div class="project-pill">Design • UX</div>
+              <h3>Campus Wellness App</h3>
+              <p>Design a calm, polished experience for student support and wellbeing services.</p>
+              <div class="project-meta">
+                <span>UI/UX</span>
+                <span>Research</span>
+              </div>
+              <button class="btn btn-primary" onclick="openProjectModal('Campus Wellness App','A design-led initiative focused on empathy, accessibility, and thoughtful student support.',['UI/UX','Research'], 'Design • UX')">Join Team</button>
+            </article>
+          </div>
+        </div>
+      </section>
+<section class="section video-section">
+    <div class="container">
+
+        <div class="section-head reveal">
+            <h2>Student Project Showcase</h2>
+            <p>
+                Watch students explain their projects,
+                technologies used, and outcomes achieved.
+            </p>
+        </div>
+
+        <div class="video-frame reveal">
+
+            <video controls width="100%">
+                <source src="video.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+            </video>
+
+        </div>
+
+    </div>
+</section>
+
+      <section id="students" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Student Spotlight</h2>
+            <p>Students who are shaping campus culture through collaboration and action.</p>
+          </div>
+          <div class="cards student-grid">
+            <article class="card student-card reveal">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Student portrait of Maya" />
+              <div class="student-content">
+                <span class="student-meta">Computer Science</span>
+                <h3>Maya Chen</h3>
+                <p class="student-role">Founder of the Digital Accessibility Lab and a trusted mentor for student innovation projects.</p>
+              </div>
+            </article>
+            <article class="card student-card reveal">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Student portrait of Daniel" />
+              <div class="student-content">
+                <span class="student-meta">Business & Leadership</span>
+                <h3>Daniel Brooks</h3>
+                <p class="student-role">Leads a student startup circle and connects founders with mentors across campus.</p>
+              </div>
+            </article>
+            <article class="card student-card reveal">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80" alt="Student portrait of Nia" />
+              <div class="student-content">
+                <span class="student-meta">Design & Community</span>
+                <h3>Nia Patel</h3>
+                <p class="student-role">Coordinates campus workshops that turn student ideas into welcoming community experiences.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-wrap">
+        <p>© 2026 Campus Connect. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <div id="popup" class="popup"></div>
+
+    <div id="registrationModal" class="modal" aria-hidden="true">
+      <div class="modal-content modal-card">
+        <button class="modal-close" onclick="closeRegistration()">×</button>
+        <div class="modal-top">
+          <p class="eyebrow">Event registration</p>
+          <h3>Reserve your place</h3>
+        </div>
+        <form id="registrationForm" onsubmit="event.preventDefault(); submitRegistration();">
+          <input type="text" id="eventName" name="event" readonly />
+          <div class="form-grid">
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+            <input type="text" id="dept" name="dept" placeholder="Department" required />
+          </div>
+          <div class="form-grid">
+            <input type="email" id="email" name="email" placeholder="Email" required />
+            <input type="tel" id="phone" name="phone" placeholder="Phone" required />
+          </div>
+          <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="clubModal" class="modal" aria-hidden="true">
+      <div class="modal-content modal-card">
+        <button class="modal-close" onclick="closeClubModal()">×</button>
+        <div class="modal-top">
+          <p class="eyebrow">Club membership</p>
+          <h3 id="clubModalTitle">Club Name</h3>
+          <p id="clubModalDescription"></p>
+        </div>
+        <div id="clubDetailBox" class="detail-card"></div>
+        <form id="clubRequestForm" onsubmit="event.preventDefault(); submitClubRequest();">
+          <input type="hidden" id="clubNameInput" name="clubName" />
+          <div class="form-grid">
+            <input type="text" id="clubRequestName" name="name" placeholder="Student Name" required />
+            <input type="text" id="clubRequestDepartment" name="department" placeholder="Department" required />
+          </div>
+          <div class="form-grid">
+            <input type="text" id="clubRequestYear" name="year" placeholder="Year" required />
+            <input type="email" id="clubRequestEmail" name="email" placeholder="Email" required />
+          </div>
+          <textarea id="clubRequestMessage" name="message" placeholder="Message (optional)"></textarea>
+          <button type="submit" class="btn btn-primary submit-btn">Send Join Request</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="joinRequestModal" class="modal" aria-hidden="true">
+      <div class="modal-content modal-card">
+        <button class="modal-close" onclick="closeProjectModal()">×</button>
+        <div class="modal-top">
+          <p class="eyebrow">Project collaboration</p>
+          <h3 id="projectModalTitle">Join Team</h3>
+          <p id="projectModalDescription"></p>
+        </div>
+        <div id="projectDetailBox" class="detail-card"></div>
+        <form id="joinRequestForm" onsubmit="event.preventDefault(); submitJoinRequest();">
+          <input type="hidden" id="projectTitleInput" name="projectTitle" />
+          <div class="form-grid">
+            <input type="text" id="requestName" name="name" placeholder="Name" required />
+            <input type="text" id="requestDepartment" name="department" placeholder="Department" required />
+          </div>
+          <div class="form-grid">
+            <input type="text" id="requestSkills" name="skills" placeholder="Skills" required />
+            <input type="email" id="requestEmail" name="email" placeholder="Email" required />
+          </div>
+          <textarea id="requestMessage" name="message" placeholder="Why do you want to join?" required></textarea>
+          <button type="submit" class="btn btn-primary submit-btn">Send Request</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
